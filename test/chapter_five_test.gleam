@@ -1,16 +1,14 @@
-import dmmf_gleam
-import fmt
-import gleam/should
+import gleeunit/should
 
 // === Modeling Simple Values ===
 
 type CustomerId {
   CustomerId(Int)
-};
+}
 
 type WidgetCode {
   WidgetCode(String)
-};
+}
 
 type UnitQuantity {
   UnitQuantity(Int)
@@ -28,7 +26,7 @@ type OrderId {
 
 pub fn ex_1_test() {
   let customer_id = CustomerId(42)
-  let order_id = OrderId(42)
+  let _order_id = OrderId(42)
 
   // We can't confuse different types by accident, we get a
   // compiler error:
@@ -69,19 +67,33 @@ pub fn ex_2_test() {
 
 // === Avoiding Performance Issues with Simple Types
 
-type UnitQuantity3 = Int;
+type UnitQuantity3 =
+  Int
+
 // No translation for [<Struct>]
 // No translation for UnitQuantities of int[]
 
 // === Modeling Complex Data / Modeling Unknown Types ===
 
-type Undefined = Nil // Gleam has no exn type
+type Undefined =
+  Nil
 
-type CustomerInfo = Undefined;
-type ShippingAddress = Undefined;
-type BillingAddress = Undefined;
-type OrderLine = Undefined;
-type BillingAmount = Undefined;
+// Gleam has no exn type
+
+type CustomerInfo =
+  Undefined
+
+type ShippingAddress =
+  Undefined
+
+type BillingAddress =
+  Undefined
+
+type OrderLine =
+  Undefined
+
+type BillingAmount =
+  Undefined
 
 type Order {
   Order(
@@ -89,19 +101,20 @@ type Order {
     shipping_address: ShippingAddress,
     billing_address: BillingAddress,
     order_lines: List(OrderLine),
-    amount_to_bill: BillingAmount
+    amount_to_bill: BillingAmount,
   )
-};
+}
 
 // === Modeling with Choice Types ===
 
 // Dummy type
-type GizmoCode = Undefined;
+type GizmoCode =
+  Undefined
 
 type ProductCode {
   Widget(WidgetCode)
   Gizmo(GizmoCode)
-};
+}
 
 type OrderQuantity {
   Unit(UnitQuantity)
@@ -110,7 +123,11 @@ type OrderQuantity {
 
 // === Modeling Workflows with Functions ===
 
-type UnvalidatedOrder = Undefined
-type ValidatedOrder = Undefined
+type UnvalidatedOrder =
+  Undefined
 
-type ValidateOrder = fn(UnvalidatedOrder) -> ValidatedOrder
+type ValidatedOrder =
+  Undefined
+
+type ValidateOrder =
+  fn(UnvalidatedOrder) -> ValidatedOrder
