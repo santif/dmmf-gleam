@@ -1,14 +1,17 @@
 # Domain Modeling Made Functional in Gleam
 
-This is a (partial) translation of the examples in Scott Wlaschin's book [Domain Modeling Made Functional](https://pragprog.com/book/swdddf/domain-modeling-made-functional) from F# to [Gleam](https://gleam.run/).
+A translation of the code examples in Scott Wlaschin's book [Domain Modeling Made Functional](https://pragprog.com/book/swdddf/domain-modeling-made-functional) from F# to [Gleam](https://gleam.run/).
 
-* [Code examples in chapter 4](test/chapter_four_test.gleam)
-* [Code examples in chapter 5](test/chapter_five_test.gleam)
+The prose of the book is not included. Each chapter's examples live in a test module, and types whose constructors are private in F# are `opaque` types in `src/`.
 
-Suggestions or additions are welcome.
+* [Chapter 4](test/chapter_four_test.gleam) — partial, carried over from the original repository
+* [Chapter 5](test/chapter_five_test.gleam) — partial, carried over from the original repository
+* [Chapter 6](test/chapter_six_test.gleam) — the examples in that chapter
+
+Chapters 1 to 3 have no F# listings. Chapters 7 to 13 are not translated yet.
 
 ## Run tests
 
 ```sh
-rebar3 eunit
+gleam test
 ```
